@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D'ARCAD STORE | Moda Urbana</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior con tu Logo real -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <img src="img/logo.jpg.jpeg" alt="Logo D'ARCAD" class="brand-logo" onerror="this.style.display='none'">
+      <span>D'ARCAD STORE</span>
+    </a>
+
+    <nav>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#guia-tallas">Guía de tallas</a>
+      <a href="https://instagram.com/darcadstore_" target="_blank">Instagram</a>
+      <a href="https://wa.me/message/IQTIDSLGR7PIH1" target="_blank">WhatsApp</a>
+    </nav>
+
+    <button id="btn-carrito" class="btn-cart">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>(<span id="contador-carrito">0</span>)</span>
+    </button>
+  </header>
+
+  <!-- Portada / Hero idéntica a tu bio de Instagram -->
+  <section class="hero">
+    <div class="hero-content">
+      <img src="img/logo.jpg.jpeg" alt="D'ARCAD STORE" class="hero-logo" onerror="this.style.display='none'">
+      <h1>✨ Tu próximo outfit está aquí.</h1>
+      <div class="hero-bio">
+        <p>🖤 Moda para todos los estilos</p>
+        <p>👖 Hombre | Mujer</p>
+        <p>📦 Envíos nacionales</p>
+      </div>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary">Ver colección</a>
+        <a href="https://instagram.com/darcadstore_" target="_blank" class="btn-secondary">@darcadstore_</a>
+        <a href="https://wa.me/573113830250" target="_blank" class="btn-whatsapp-hero">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtros y Catálogo -->
+  <main id="catalogo" class="container">
+    <div class="catalog-header">
+      <h2>Catálogo D'ARCAD</h2>
+      <div class="filtros">
+        <button class="filtro-btn active" data-categoria="todos">Todos</button>
+        <button class="filtro-btn" data-categoria="hombre">Hombre</button>
+        <button class="filtro-btn" data-categoria="mujer">Mujer</button>
+        <button class="filtro-btn" data-categoria="outfits">Outfits</button>
+      </div>
+    </div>
+
+    <div id="grid-productos" class="productos-grid"></div>
+  </main>
+
+  <!-- Guía de tallas rápida -->
+  <section id="guia-tallas" class="container size-guide">
+    <h2>Guía de Tallas (Medidas en cm)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Talla</th>
+          <th>Pecho (cm)</th>
+          <th>Largo (cm)</th>
+          <th>Corte</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>S</td><td>52</td><td>69</td><td>Oversize / Relaxed</td></tr>
+        <tr><td>M</td><td>55</td><td>72</td><td>Oversize / Relaxed</td></tr>
+        <tr><td>L</td><td>58</td><td>74</td><td>Oversize / Relaxed</td></tr>
+        <tr><td>XL</td><td>61</td><td>76</td><td>Oversize / Relaxed</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Pie de página conectado a tus redes -->
+  <footer class="footer">
+    <p><strong>D'ARCAD STORE</strong> — Moda para todos los estilos</p>
+    <div class="footer-links">
+      <a href="https://instagram.com/darcadstore_" target="_blank">Instagram: @darcadstore_</a>
+      <span>•</span>
+      <a href="https://wa.me/message/IQTIDSLGR7PIH1" target="_blank">WhatsApp Directo</a>
+    </div>
+  </footer>
+
+  <!-- Panel lateral del Carrito -->
+  <aside id="panel-carrito" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Tu Pedido D'ARCAD</h3>
+      <button type="button" id="cerrar-carrito" class="btn-cerrar-carrito" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <div id="lista-carrito" class="cart-items"></div>
+    <div class="cart-footer">
+      <p class="total">Total: <span id="total-carrito">0.00</span> €</p>
+
+      <div id="checkout-box" class="checkout-box">
+        <label class="checkout-label">Nombre y apellidos</label>
+        <input type="text" id="cliente-nombre" class="checkout-input" placeholder="Ej. Carlos Gómez" required />
+
+        <label class="checkout-label">Dirección de envío</label>
+        <input type="text" id="cliente-direccion" class="checkout-input" placeholder="Calle, número, ciudad, CP" required />
+
+        <label class="checkout-label">Teléfono de contacto</label>
+        <input type="tel" id="cliente-telefono" class="checkout-input" placeholder="Ej. 600123456" required />
+
+        <label for="metodo-pago">Método de pago</label>
+<select id="metodo-pago">
+  <option value="contrareembolso">Contraentrega</option>
+  <option value="transferencia">Transferencia(NEQUI)</option>
+</select>
+
+<div id="aviso-reembolso" class="aviso-pago">
+  Pagas en efectivo o datáfono al repartidor al recibir el paquete.
+</div>
+
+<div id="aviso-transferencia" class="aviso-pago oculto">
+  Te enviaremos los datos bancarios / Bizum por WhatsApp al confirmar tu pedido.
+</div>
+
+        <button type="button" id="btn-finalizar-compra" class="btn-checkout">Finalizar compra</button>
+      </div>
+
+      <div id="resumen-pedido" class="resumen-pedido oculto"></div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
